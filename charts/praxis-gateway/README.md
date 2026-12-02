@@ -481,10 +481,11 @@ Set `fips.required: true` to set `PRAXIS_REQUIRE_FIPS=1` on the Praxis
 container. The image must use a FIPS-safe Policy feature profile, and the host
 must have the kernel FIPS flag and system OpenSSL FIPS provider enabled. See
 [Grid FIPS support](../../docs/fips.md) for the supported Gateway build
-profiles and their limits. Grid does not yet publish a dedicated FIPS Gateway
-image; provide an image built with the required profile. A user `env` entry
-may repeat `PRAXIS_REQUIRE_FIPS=1`; other values and `valueFrom` are refused
-when `fips.required` is true.
+profiles and their limits. The RHOAI Konflux image is built with
+`fips,policy-jwt-fips`. The Alpine image is not; provide an image built with
+the required profile when using it. A user `env` entry may repeat
+`PRAXIS_REQUIRE_FIPS=1`; other values and `valueFrom` are refused when
+`fips.required` is true.
 
 ## Optional uses
 
