@@ -1,7 +1,7 @@
 # Konflux build for the AI Grid data-plane gateway (RHOAI onboarding, RHOAIENG-95092).
 # The single UBI build file for both ODH and RHOAI Konflux. FROM images pinned to
 # @sha256 inline, which is the only form renovate's dockerfile manager tracks.
-FROM registry.access.redhat.com/ubi9/ubi:9.9@sha256:27cd4d7a9fb967d498008b5d1691b4d867d2c391d5e1a55bdfd36c8b3164a83b AS build
+FROM registry.access.redhat.com/ubi9/ubi:9.9@sha256:5a8ffcd8a905eca361a27b1e0fb0ce3d0bd764ae07e62f2c1e8e0dba5932339a AS build
 
 # openssl-devel/pkgconf: praxis-proxy (Pingora) links OpenSSL. rust/cargo come as RPMs
 # because rustup cannot be prefetched under hermetic mode. The prefetched repo exists
@@ -30,7 +30,7 @@ RUN if [ -n "${CARGO_FEATURES}" ]; then set -- --no-default-features --features 
     && cargo build --release --locked --ignore-rust-version --bin grid-gateway "$@" \
     && cp target/release/grid-gateway /usr/local/bin/grid-gateway
 
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:555aa731fa853de8f46b4e34c4e7129d6a4b8753be04b61102f4ab6775114017
+FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:26454815ccdf6b0afb8d456e9cc5ff24c07fa6bb5e928459d75b551a5015e2f3
 
 COPY --from=build --chmod=0555 /usr/local/bin/grid-gateway /usr/local/bin/grid-gateway
 
