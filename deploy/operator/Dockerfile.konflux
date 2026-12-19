@@ -1,7 +1,7 @@
 # Konflux build for the AI Grid operator (RHOAI onboarding, RHOAIENG-95092).
 # The single UBI build file for both ODH and RHOAI Konflux. FROM images pinned to
 # @sha256 inline, which is the only form renovate's dockerfile manager tracks.
-FROM registry.access.redhat.com/ubi9/ubi:9.8@sha256:87f66688da4e206d5a1877088626c542288a5ccd97898cf363b588d57817e6be AS build
+FROM registry.access.redhat.com/ubi9/ubi:9.9@sha256:35c93b76060e80aa3c44d2581b35e8d8bc1273e49af5fcb26de3ddf0c8d2c61c AS build
 
 # rust/cargo come as RPMs because rustup cannot be prefetched under hermetic mode.
 # The prefetched repo exists only there, so a build without it uses the system repos.
@@ -18,7 +18,7 @@ COPY . .
 RUN cargo build --release --locked --ignore-rust-version -p operator --bin operator \
     && cp target/release/operator /usr/local/bin/operator
 
-FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.8@sha256:d638f3b49b79575329aacdae2739f954effe2467c12147711e73445c4fc97819
+FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9@sha256:0b6361b44b6bd1f700c0d901eac64b3d3de01cd75c3394028745c65efb351685
 
 COPY --from=build --chmod=0555 /usr/local/bin/operator /usr/local/bin/operator
 
